@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <header class="auth-header">
+    <div>
+      <h1>Register</h1>
+      <p>Create a user account for the AngularApp3 book manager.</p>
+    </div>
+    <a routerLink="/list" class="btn-secondary">Back to List</a>
+  </header>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <label>
+      Name
+      <input formControlName="name" type="text" />
+    </label>
+
+    <label>
+      Email
+      <input formControlName="email" type="email" />
+    </label>
+
+    <label>
+      Password
+      <input formControlName="password" type="password" />
+    </label>
+
+    <p class="error" *ngIf="registerForm.invalid && registerForm.touched">Complete all fields with a valid email and password.</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Registering...' : 'Register' }}</button>
+  </form>
+
+  <p class="helper-text">
+    Already registered?
+    <a routerLink="/login">Login here</a>
+  </p>
+</section>
+

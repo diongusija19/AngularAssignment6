@@ -1,0 +1,32 @@
+<section class="auth-page">
+  <header class="auth-header">
+    <div>
+      <h1>Login</h1>
+      <p>Sign in to manage the book catalog.</p>
+    </div>
+    <a routerLink="/list" class="btn-secondary">Back to List</a>
+  </header>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <label>
+      Email
+      <input formControlName="email" type="email" />
+    </label>
+
+    <label>
+      Password
+      <input formControlName="password" type="password" />
+    </label>
+
+    <p class="error" *ngIf="loginForm.invalid && loginForm.touched">Enter a valid email and password.</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Signing In...' : 'Login' }}</button>
+  </form>
+
+  <p class="helper-text">
+    Need an account?
+    <a routerLink="/register">Register here</a>
+  </p>
+</section>
+

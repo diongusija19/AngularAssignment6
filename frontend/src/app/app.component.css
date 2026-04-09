@@ -1,11 +1,74 @@
 :host {
   display: block;
   min-height: 100vh;
-  background: #f8f9fc;
+  background:
+    radial-gradient(circle at top left, rgba(29, 78, 216, 0.1), transparent 32%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
   color: #1f2937;
   font-family: Arial, sans-serif;
 }
 
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 0;
+}
+
+.brand h1,
+.brand p {
+  margin: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.nav a,
+.auth-status button {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  background: #ffffff;
+  color: #0f172a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nav a.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.auth-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  color: #334155;
+}
+
+.auth-status button {
+  cursor: pointer;
+}
+
+.guest-copy {
+  margin: 0 0 0.5rem;
+  color: #475569;
+}
+
 main {
-  padding: 0.5rem 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.5rem 0 2rem;
 }

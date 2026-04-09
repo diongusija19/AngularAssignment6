@@ -1,3 +1,28 @@
+<header class="app-shell">
+  <div class="brand">
+    <p class="eyebrow">Assignment #5</p>
+    <h1>AngularApp3 Book Manager</h1>
+  </div>
+
+  <nav class="nav">
+    <a routerLink="/list" routerLinkActive="active">List</a>
+    <a routerLink="/add" routerLinkActive="active">Add</a>
+    <a routerLink="/update" routerLinkActive="active">Update</a>
+    <a routerLink="/delete" routerLinkActive="active">Delete</a>
+    <a routerLink="/register" routerLinkActive="active">Register</a>
+    <a routerLink="/login" routerLinkActive="active">Login</a>
+  </nav>
+
+  <div class="auth-status" *ngIf="currentUser$ | async as currentUser; else guestState">
+    <span>{{ currentUser.name }} ({{ currentUser.email }})</span>
+    <button type="button" (click)="logout()">Logout</button>
+  </div>
+
+  <ng-template #guestState>
+    <p class="guest-copy">Guest mode: login is required for add, update, and delete.</p>
+  </ng-template>
+</header>
+
 <main>
   <router-outlet></router-outlet>
 </main>
